@@ -7,38 +7,296 @@
 <title>Tarjeta de contacto</title>
 <style>
 :root{color-scheme:light;--ink:#20232b;--muted:#646975;--accent:#a63238;--line:#e7e8eb}*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:#f4f3f0;color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px 16px}.card{width:min(100%,440px);background:white;border:1px solid var(--line);border-radius:26px;box-shadow:0 12px 40px #29212a12;overflow:hidden}.top{height:8px;background:var(--accent)}main{padding:30px 24px 24px;text-align:center}.avatar{width:120px;height:120px;margin:0 auto 18px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#fafafa;font-size:44px;color:var(--muted)}.avatar img{width:100%;height:100%;object-fit:contain;background:white}h1{font-size:clamp(23px,6vw,30px);line-height:1.15;margin:0 0 8px;overflow-wrap:anywhere}p{margin:0 0 10px}.muted{color:var(--muted);font-size:14px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:12px}.actions{display:grid;gap:10px;margin:24px 0 16px}.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 15px;border:1px solid var(--line);border-radius:13px;font:inherit;font-weight:650;text-decoration:none;color:var(--ink);background:#fff;cursor:pointer;overflow-wrap:anywhere}.primary{background:var(--accent);border-color:var(--accent);color:white}.btn:focus-visible,summary:focus-visible{outline:3px solid #d88a90;outline-offset:3px}.btn:disabled{opacity:.55;cursor:default}.details{display:grid;gap:8px;margin-top:18px}.details a{font-size:15px}.note{font-size:13px;color:var(--muted);margin:8px 0}.status{font-size:13px;background:#f5f4f2;border-radius:10px;padding:12px;text-align:left;margin-top:12px;overflow-wrap:anywhere}details{margin-top:16px;text-align:left}summary{cursor:pointer;color:var(--muted);font-size:13px}details .btn{margin-top:10px;font-size:14px}.foot{border-top:1px solid var(--line);padding:14px;text-align:center;color:var(--muted);font-size:12px}[hidden]{display:none!important}svg{width:22px;height:22px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.language{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 18px;font-size:13px;color:var(--muted)}.language select{max-width:65%;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:white;color:var(--ink);font:inherit}.language select:focus-visible{outline:3px solid #d88a90;outline-offset:2px}
 </style>
 </head>
 <body>
 <article class="card">
 <div class="top"></div>
 <main>
+<div class="language" id="languageControl" hidden><label for="language" data-i18n="language">Idioma</label><select id="language"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="no" lang="no">Norsk</option><option value="sv" lang="sv">Svenska</option><option value="fi" lang="fi">Suomi</option><option value="da" lang="da">Dansk</option><option value="it" lang="it">Italiano</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option></select></div>
 <div class="avatar" id="avatar" aria-label="Foto del contacto"><svg viewBox="0 0 24 24" style="width:54px;height:54px" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div>
-<p class="eyebrow">Tarjeta digital</p>
+<p class="eyebrow" data-i18n="eyebrow">Tarjeta digital</p>
 <h1 id="name">Contacto</h1>
 <p id="org" hidden></p><p id="role" class="muted" hidden></p>
 <div class="actions">
-<a class="btn primary" id="save" href="contacto.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M2 21v-2a8 8 0 0 1 15-4M19 11v8m-4-4h8"/></svg>Guardar contacto con foto</a>
-<p class="note">Si tu móvil descarga el VCF, pulsa «Abrir» en la notificación de descarga y confirma la importación.</p>
+<a class="btn primary" id="save" href="contacto.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M2 21v-2a8 8 0 0 1 15-4M19 11v8m-4-4h8"/></svg><span data-i18n="save">Guardar contacto con foto</span></a>
+<p class="note" data-i18n="downloadNote">Si tu móvil descarga el VCF, pulsa «Abrir» en la notificación de descarga y confirma la importación.</p>
 <div class="details" id="links" hidden></div>
 </div>
 <details id="experimental">
-<summary>Intentar abrir sin guardar en Descargas (experimental)</summary>
-<p class="note">Depende de las aplicaciones y del navegador. Si no funciona, utiliza el botón principal.</p>
-<button class="btn" id="share" type="button" disabled style="width:100%">Abrir mediante el menú de compartir</button>
-<button class="btn" id="intent" type="button" style="width:100%" hidden>Intentar abrir Contactos en Android</button>
+<summary data-i18n="experimental">Intentar abrir sin guardar en Descargas (experimental)</summary>
+<p class="note" data-i18n="experimentalNote">Depende de las aplicaciones y del navegador. Si no funciona, utiliza el botón principal.</p>
+<button class="btn" id="share" data-i18n="share" type="button" disabled style="width:100%">Abrir mediante el menú de compartir</button>
+<button class="btn" id="intent" data-i18n="intent" type="button" style="width:100%" hidden>Intentar abrir Contactos en Android</button>
 </details>
 <p id="status" class="status" role="status" aria-live="polite" hidden></p>
 <noscript><p class="note">Puedes guardar el contacto con el botón principal sin JavaScript.</p></noscript>
 </main>
-<div class="foot">Contacto · vCard</div>
+<div class="foot" data-i18n="foot">Contacto · vCard</div>
 </article>
 <script>
 'use strict';
 const vcfURL = new URL('contacto.vcf', location.href);
 const $ = id => document.getElementById(id);
+const translations = {
+  "es": {
+    "title": "Tarjeta de contacto",
+    "language": "Idioma",
+    "photo": "Foto del contacto",
+    "eyebrow": "Tarjeta digital",
+    "contact": "Contacto",
+    "save": "Guardar contacto con foto",
+    "downloadNote": "Si tu móvil descarga el VCF, pulsa «Abrir» en la notificación de descarga y confirma la importación.",
+    "experimental": "Intentar abrir sin guardar en Descargas (experimental)",
+    "experimentalNote": "Depende de las aplicaciones y del navegador. Si no funciona, utiliza el botón principal.",
+    "share": "Abrir mediante el menú de compartir",
+    "intent": "Intentar abrir Contactos en Android",
+    "noscript": "Puedes guardar el contacto con el botón principal sin JavaScript.",
+    "foot": "Contacto · vCard",
+    "call": "Llamar: ",
+    "email": "Email: ",
+    "web": "Visitar web",
+    "loadError": "No se pudo cargar la vista previa. Puedes intentar guardar el archivo VCF mediante el botón principal.",
+    "shareUnavailable": "Este navegador no permite compartir archivos VCF directamente. Utiliza el botón principal.",
+    "shareUnsupported": "El navegador no admite compartir archivos VCF. Utiliza el botón principal.",
+    "shareSuccess": "Si has elegido Contactos, confirma la importación allí.",
+    "shareError": "No se ha podido abrir el VCF mediante compartir. Utiliza el botón principal.",
+    "intentStatus": "Si Contactos no se abre, tu navegador no admite esta vía. Usa el botón principal.",
+    "fallback": "No hay una aplicación compatible con la apertura directa desde este navegador. Utiliza el botón principal."
+  },
+  "en": {
+    "title": "Contact card",
+    "language": "Language",
+    "photo": "Contact photo",
+    "eyebrow": "Digital card",
+    "contact": "Contact",
+    "save": "Save contact with photo",
+    "downloadNote": "If your phone downloads the VCF, tap “Open” in the download notification and confirm the import.",
+    "experimental": "Try opening without saving to Downloads (experimental)",
+    "experimentalNote": "This depends on your apps and browser. If it does not work, use the main button.",
+    "share": "Open using the share menu",
+    "intent": "Try opening Contacts on Android",
+    "noscript": "You can save the contact using the main button without JavaScript.",
+    "foot": "Contact · vCard",
+    "call": "Call: ",
+    "email": "Email: ",
+    "web": "Visit website",
+    "loadError": "The preview could not be loaded. You can still try saving the VCF using the main button.",
+    "shareUnavailable": "This browser cannot share VCF files directly. Use the main button.",
+    "shareUnsupported": "This browser does not support sharing VCF files. Use the main button.",
+    "shareSuccess": "If you selected Contacts, confirm the import there.",
+    "shareError": "The VCF could not be opened using the share menu. Use the main button.",
+    "intentStatus": "If Contacts does not open, your browser does not support this method. Use the main button.",
+    "fallback": "No compatible app is available for direct opening from this browser. Use the main button."
+  },
+  "no": {
+    "title": "Kontaktkort",
+    "language": "Språk",
+    "photo": "Kontaktbilde",
+    "eyebrow": "Digitalt kontaktkort",
+    "contact": "Kontakt",
+    "save": "Lagre kontakt med bilde",
+    "downloadNote": "Hvis telefonen laster ned VCF-filen, trykker du på «Åpne» i nedlastingsvarselet og bekrefter importen.",
+    "experimental": "Prøv å åpne uten å lagre i Nedlastinger (eksperimentelt)",
+    "experimentalNote": "Dette avhenger av appene og nettleseren. Hvis det ikke fungerer, bruker du hovedknappen.",
+    "share": "Åpne via delingsmenyen",
+    "intent": "Prøv å åpne Kontakter på Android",
+    "noscript": "Du kan lagre kontakten med hovedknappen uten JavaScript.",
+    "foot": "Kontakt · vCard",
+    "call": "Ring: ",
+    "email": "E-post: ",
+    "web": "Besøk nettstedet",
+    "loadError": "Forhåndsvisningen kunne ikke lastes inn. Du kan fortsatt prøve å lagre VCF-filen med hovedknappen.",
+    "shareUnavailable": "Denne nettleseren kan ikke dele VCF-filer direkte. Bruk hovedknappen.",
+    "shareUnsupported": "Nettleseren støtter ikke deling av VCF-filer. Bruk hovedknappen.",
+    "shareSuccess": "Hvis du valgte Kontakter, bekrefter du importen der.",
+    "shareError": "VCF-filen kunne ikke åpnes via delingsmenyen. Bruk hovedknappen.",
+    "intentStatus": "Hvis Kontakter ikke åpnes, støtter ikke nettleseren denne metoden. Bruk hovedknappen.",
+    "fallback": "Ingen kompatibel app kan åpne filen direkte fra denne nettleseren. Bruk hovedknappen."
+  },
+  "sv": {
+    "title": "Kontaktkort",
+    "language": "Språk",
+    "photo": "Kontaktbild",
+    "eyebrow": "Digitalt kontaktkort",
+    "contact": "Kontakt",
+    "save": "Spara kontakt med bild",
+    "downloadNote": "Om telefonen laddar ner VCF-filen, tryck på ”Öppna” i nedladdningsaviseringen och bekräfta importen.",
+    "experimental": "Försök öppna utan att spara i Hämtade filer (experimentellt)",
+    "experimentalNote": "Detta beror på dina appar och din webbläsare. Om det inte fungerar, använd huvudknappen.",
+    "share": "Öppna via delningsmenyn",
+    "intent": "Försök öppna Kontakter på Android",
+    "noscript": "Du kan spara kontakten med huvudknappen utan JavaScript.",
+    "foot": "Kontakt · vCard",
+    "call": "Ring: ",
+    "email": "E-post: ",
+    "web": "Besök webbplatsen",
+    "loadError": "Förhandsvisningen kunde inte läsas in. Du kan fortfarande försöka spara VCF-filen med huvudknappen.",
+    "shareUnavailable": "Den här webbläsaren kan inte dela VCF-filer direkt. Använd huvudknappen.",
+    "shareUnsupported": "Webbläsaren stöder inte delning av VCF-filer. Använd huvudknappen.",
+    "shareSuccess": "Om du valde Kontakter, bekräfta importen där.",
+    "shareError": "VCF-filen kunde inte öppnas via delningsmenyn. Använd huvudknappen.",
+    "intentStatus": "Om Kontakter inte öppnas stöder webbläsaren inte den här metoden. Använd huvudknappen.",
+    "fallback": "Ingen kompatibel app kan öppna filen direkt från den här webbläsaren. Använd huvudknappen."
+  },
+  "fi": {
+    "title": "Yhteystietokortti",
+    "language": "Kieli",
+    "photo": "Yhteystiedon kuva",
+    "eyebrow": "Digitaalinen yhteystietokortti",
+    "contact": "Yhteystieto",
+    "save": "Tallenna yhteystieto kuvan kanssa",
+    "downloadNote": "Jos puhelimesi lataa VCF-tiedoston, napauta latausilmoituksessa ”Avaa” ja vahvista tuonti.",
+    "experimental": "Kokeile avaamista tallentamatta Lataukset-kansioon (kokeellinen)",
+    "experimentalNote": "Toiminta riippuu sovelluksista ja selaimesta. Jos se ei onnistu, käytä pääpainiketta.",
+    "share": "Avaa jakovalikon kautta",
+    "intent": "Yritä avata Yhteystiedot Androidissa",
+    "noscript": "Voit tallentaa yhteystiedon pääpainikkeella ilman JavaScriptiä.",
+    "foot": "Yhteystieto · vCard",
+    "call": "Soita: ",
+    "email": "Sähköposti: ",
+    "web": "Siirry verkkosivustolle",
+    "loadError": "Esikatselua ei voitu ladata. Voit silti yrittää tallentaa VCF-tiedoston pääpainikkeella.",
+    "shareUnavailable": "Tämä selain ei voi jakaa VCF-tiedostoja suoraan. Käytä pääpainiketta.",
+    "shareUnsupported": "Selain ei tue VCF-tiedostojen jakamista. Käytä pääpainiketta.",
+    "shareSuccess": "Jos valitsit Yhteystiedot, vahvista tuonti siellä.",
+    "shareError": "VCF-tiedostoa ei voitu avata jakovalikon kautta. Käytä pääpainiketta.",
+    "intentStatus": "Jos Yhteystiedot ei avaudu, selaimesi ei tue tätä tapaa. Käytä pääpainiketta.",
+    "fallback": "Yhteensopivaa sovellusta tiedoston avaamiseen suoraan selaimesta ei ole. Käytä pääpainiketta."
+  },
+  "da": {
+    "title": "Kontaktkort",
+    "language": "Sprog",
+    "photo": "Kontaktbillede",
+    "eyebrow": "Digitalt kontaktkort",
+    "contact": "Kontakt",
+    "save": "Gem kontakt med billede",
+    "downloadNote": "Hvis telefonen downloader VCF-filen, skal du trykke på »Åbn« i downloadmeddelelsen og bekræfte importen.",
+    "experimental": "Prøv at åbne uden at gemme i Downloads (eksperimentelt)",
+    "experimentalNote": "Det afhænger af dine apps og din browser. Hvis det ikke virker, skal du bruge hovedknappen.",
+    "share": "Åbn via delingsmenuen",
+    "intent": "Prøv at åbne Kontakter på Android",
+    "noscript": "Du kan gemme kontakten med hovedknappen uden JavaScript.",
+    "foot": "Kontakt · vCard",
+    "call": "Ring: ",
+    "email": "E-mail: ",
+    "web": "Besøg hjemmesiden",
+    "loadError": "Forhåndsvisningen kunne ikke indlæses. Du kan stadig prøve at gemme VCF-filen med hovedknappen.",
+    "shareUnavailable": "Denne browser kan ikke dele VCF-filer direkte. Brug hovedknappen.",
+    "shareUnsupported": "Browseren understøtter ikke deling af VCF-filer. Brug hovedknappen.",
+    "shareSuccess": "Hvis du valgte Kontakter, skal du bekræfte importen der.",
+    "shareError": "VCF-filen kunne ikke åbnes via delingsmenuen. Brug hovedknappen.",
+    "intentStatus": "Hvis Kontakter ikke åbnes, understøtter browseren ikke denne metode. Brug hovedknappen.",
+    "fallback": "Ingen kompatibel app kan åbne filen direkte fra denne browser. Brug hovedknappen."
+  },
+  "it": {
+    "title": "Scheda contatto",
+    "language": "Lingua",
+    "photo": "Foto del contatto",
+    "eyebrow": "Scheda digitale",
+    "contact": "Contatto",
+    "save": "Salva contatto con foto",
+    "downloadNote": "Se il telefono scarica il file VCF, tocca «Apri» nella notifica di download e conferma l’importazione.",
+    "experimental": "Prova ad aprire senza salvare in Download (sperimentale)",
+    "experimentalNote": "Dipende dalle app e dal browser. Se non funziona, usa il pulsante principale.",
+    "share": "Apri tramite il menu di condivisione",
+    "intent": "Prova ad aprire Contatti su Android",
+    "noscript": "Puoi salvare il contatto con il pulsante principale senza JavaScript.",
+    "foot": "Contatto · vCard",
+    "call": "Chiama: ",
+    "email": "Email: ",
+    "web": "Visita il sito web",
+    "loadError": "Impossibile caricare l’anteprima. Puoi comunque provare a salvare il VCF con il pulsante principale.",
+    "shareUnavailable": "Questo browser non consente di condividere direttamente file VCF. Usa il pulsante principale.",
+    "shareUnsupported": "Il browser non supporta la condivisione di file VCF. Usa il pulsante principale.",
+    "shareSuccess": "Se hai scelto Contatti, conferma l’importazione nell’app.",
+    "shareError": "Impossibile aprire il VCF tramite il menu di condivisione. Usa il pulsante principale.",
+    "intentStatus": "Se Contatti non si apre, il browser non supporta questo metodo. Usa il pulsante principale.",
+    "fallback": "Nessuna app compatibile può aprire il file direttamente da questo browser. Usa il pulsante principale."
+  },
+  "fr": {
+    "title": "Fiche de contact",
+    "language": "Langue",
+    "photo": "Photo du contact",
+    "eyebrow": "Carte de contact numérique",
+    "contact": "Contact",
+    "save": "Enregistrer le contact avec photo",
+    "downloadNote": "Si votre téléphone télécharge le fichier VCF, appuyez sur « Ouvrir » dans la notification de téléchargement et confirmez l’importation.",
+    "experimental": "Essayer d’ouvrir sans enregistrer dans Téléchargements (expérimental)",
+    "experimentalNote": "Cela dépend de vos applications et de votre navigateur. Si cela ne fonctionne pas, utilisez le bouton principal.",
+    "share": "Ouvrir via le menu de partage",
+    "intent": "Essayer d’ouvrir Contacts sur Android",
+    "noscript": "Vous pouvez enregistrer le contact avec le bouton principal sans JavaScript.",
+    "foot": "Contact · vCard",
+    "call": "Appeler : ",
+    "email": "E-mail : ",
+    "web": "Visiter le site web",
+    "loadError": "Impossible de charger l’aperçu. Vous pouvez toutefois essayer d’enregistrer le VCF avec le bouton principal.",
+    "shareUnavailable": "Ce navigateur ne permet pas de partager directement les fichiers VCF. Utilisez le bouton principal.",
+    "shareUnsupported": "Le navigateur ne prend pas en charge le partage des fichiers VCF. Utilisez le bouton principal.",
+    "shareSuccess": "Si vous avez sélectionné Contacts, confirmez l’importation dans l’application.",
+    "shareError": "Impossible d’ouvrir le VCF via le menu de partage. Utilisez le bouton principal.",
+    "intentStatus": "Si Contacts ne s’ouvre pas, votre navigateur ne prend pas en charge cette méthode. Utilisez le bouton principal.",
+    "fallback": "Aucune application compatible ne permet l’ouverture directe depuis ce navigateur. Utilisez le bouton principal."
+  },
+  "de": {
+    "title": "Kontaktkarte",
+    "language": "Sprache",
+    "photo": "Kontaktfoto",
+    "eyebrow": "Digitale Kontaktkarte",
+    "contact": "Kontakt",
+    "save": "Kontakt mit Foto speichern",
+    "downloadNote": "Wenn Ihr Smartphone die VCF-Datei herunterlädt, tippen Sie in der Download-Benachrichtigung auf „Öffnen“ und bestätigen Sie den Import.",
+    "experimental": "Öffnen ohne Speichern im Download-Ordner versuchen (experimentell)",
+    "experimentalNote": "Dies hängt von Ihren Apps und Ihrem Browser ab. Falls es nicht funktioniert, verwenden Sie die Hauptschaltfläche.",
+    "share": "Über das Teilen-Menü öffnen",
+    "intent": "Kontakte unter Android öffnen (Versuch)",
+    "noscript": "Sie können den Kontakt auch ohne JavaScript über die Hauptschaltfläche speichern.",
+    "foot": "Kontakt · vCard",
+    "call": "Anrufen: ",
+    "email": "E-Mail: ",
+    "web": "Website besuchen",
+    "loadError": "Die Vorschau konnte nicht geladen werden. Sie können weiterhin versuchen, die VCF-Datei über die Hauptschaltfläche zu speichern.",
+    "shareUnavailable": "Dieser Browser kann VCF-Dateien nicht direkt teilen. Verwenden Sie die Hauptschaltfläche.",
+    "shareUnsupported": "Der Browser unterstützt das Teilen von VCF-Dateien nicht. Verwenden Sie die Hauptschaltfläche.",
+    "shareSuccess": "Wenn Sie Kontakte ausgewählt haben, bestätigen Sie dort den Import.",
+    "shareError": "Die VCF-Datei konnte nicht über das Teilen-Menü geöffnet werden. Verwenden Sie die Hauptschaltfläche.",
+    "intentStatus": "Falls sich Kontakte nicht öffnet, unterstützt Ihr Browser diese Methode nicht. Verwenden Sie die Hauptschaltfläche.",
+    "fallback": "Keine kompatible App kann die Datei direkt aus diesem Browser öffnen. Verwenden Sie die Hauptschaltfläche."
+  }
+};
 let file = null;
-function status(message){$('status').textContent=message;$('status').hidden=false;}
+let contactFields = null;
+let contactName = '';
+let statusKey = null;
+function detectLanguage(){
+  const preferences = [...(navigator.languages || []), navigator.language || ''];
+  for(const locale of preferences){
+    const base=String(locale).toLowerCase().split(/[-_]/)[0];
+    const normalized=['nb','nn'].includes(base)?'no':base;
+    if(Object.hasOwn(translations,normalized))return normalized;
+  }
+  return 'en';
+}
+let language=detectLanguage();
+function t(key){return translations[language][key];}
+function status(key){statusKey=key;$('status').textContent=t(key);$('status').hidden=false;}
+function applyLanguage(next){
+  language=Object.hasOwn(translations,next)?next:'en';
+  document.documentElement.lang=language==='no'?'nb':language;
+  $('language').value=language;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  $('avatar').setAttribute('aria-label',t('photo'));
+  const photo=$('avatar').querySelector('img');if(photo)photo.alt=t('photo');
+  $('name').textContent=contactName||t('contact');
+  document.title=contactName?contactName+' · '+t('contact'):t('title');
+  if(contactFields)displayLinks(contactFields);
+  if(statusKey)status(statusKey);
+}
+$('language').addEventListener('change',()=>applyLanguage($('language').value));
+$('languageControl').hidden=false;
+applyLanguage(language);
 function unescapeVC(v){return v.replace(/\\([nN,;\\])/g,(_,x)=>/n/i.test(x)?'\n':x);}
 function splitParts(v){return v.split(/(?<!\\);/).map(unescapeVC);}
 function parseVCard(raw){
@@ -56,25 +314,29 @@ function showPhoto(fields){
   else if(/^[A-Za-z0-9+/=]+$/.test(val)&&/ENCODING=(?:B|BASE64)(?:;|$)/i.test(p.header)){
     const mime=/TYPE=PNG(?:;|$)/i.test(p.header)?'png':/TYPE=WEBP(?:;|$)/i.test(p.header)?'webp':'jpeg';uri='data:image/'+mime+';base64,'+val;
   }
-  if(uri){const img=new Image();img.alt='Foto del contacto';img.onload=()=>{$('avatar').replaceChildren(img);};img.src=uri;}
+  if(uri){const img=new Image();img.alt=t('photo');img.onload=()=>{img.alt=t('photo');$('avatar').replaceChildren(img);};img.src=uri;}
 }
 function addLink(label,href){const a=document.createElement('a');a.className='btn';a.textContent=label;a.href=href;$('links').append(a);$('links').hidden=false;}
 function display(fields){
   const n=splitParts(first(fields,'N'));const org=splitParts(first(fields,'ORG')).filter(Boolean).join(' · ');
   const name=unescapeVC(first(fields,'FN'))||[n[1],n[0]].filter(Boolean).join(' ')||org;
-  if(name){setText('name',name);document.title=name+' · Contacto';}if(org!==name)setText('org',org);setText('role',unescapeVC(first(fields,'TITLE')));showPhoto(fields);
-  for(const item of fields.TEL||[]){const tel=unescapeVC(item.value).replace(/^tel:/i,'').trim();const dial=tel.replace(/[^0-9+*#]/g,'');if(dial)addLink('Llamar: '+tel,'tel:'+dial.replace(/#/g,'%23'));}
-  for(const item of fields.EMAIL||[]){const email=unescapeVC(item.value).replace(/^mailto:/i,'').trim();if(/^[^\s@?]+@[^\s@?]+$/.test(email))addLink('Email: '+email,'mailto:'+encodeURIComponent(email).replace(/%40/g,'@'));}
-  for(const item of fields.URL||[]){try{const u=new URL(unescapeVC(item.value));if(['http:','https:'].includes(u.protocol))addLink('Visitar web',u.href);}catch{}}
+  contactName=name;contactFields=fields;
+  if(org!==name)setText('org',org);setText('role',unescapeVC(first(fields,'TITLE')));showPhoto(fields);applyLanguage(language);
+}
+function displayLinks(fields){
+  $('links').replaceChildren();$('links').hidden=true;
+  for(const item of fields.TEL||[]){const tel=unescapeVC(item.value).replace(/^tel:/i,'').trim();const dial=tel.replace(/[^0-9+*#]/g,'');if(dial)addLink(t('call')+tel,'tel:'+dial.replace(/#/g,'%23'));}
+  for(const item of fields.EMAIL||[]){const email=unescapeVC(item.value).replace(/^mailto:/i,'').trim();if(/^[^\s@?]+@[^\s@?]+$/.test(email))addLink(t('email')+email,'mailto:'+encodeURIComponent(email).replace(/%40/g,'@'));}
+  for(const item of fields.URL||[]){try{const u=new URL(unescapeVC(item.value));if(['http:','https:'].includes(u.protocol))addLink(t('web'),u.href);}catch{}}
 }
 async function load(){try{
   const res=await fetch(vcfURL,{cache:'no-cache'});if(!res.ok)throw Error('HTTP '+res.status);const bytes=await res.arrayBuffer();const raw=new TextDecoder('utf-8').decode(bytes);if(!/^\s*BEGIN:VCARD\b/i.test(raw)||!/^END:VCARD\s*$/im.test(raw))throw Error('No es una vCard válida');
   file=new File([bytes],'contacto.vcf',{type:'text/vcard'});display(parseVCard(raw));
   $('share').disabled=false;
-}catch(e){status('No se pudo cargar la vista previa. Puedes intentar guardar el archivo VCF mediante el botón principal.');}}
+}catch(e){status('loadError');}}
 $('share').addEventListener('click',async()=>{
-  if(!file||!navigator.share||!navigator.canShare){status('Este navegador no permite compartir archivos VCF directamente. Utiliza «Guardar contacto con foto».');return;}
-  try{if(!navigator.canShare({files:[file]})){status('El navegador no admite compartir archivos VCF. Utiliza el botón principal.');return;}await navigator.share({files:[file]});status('Si has elegido Contactos, confirma la importación allí.');}catch(e){if(e.name!=='AbortError')status('No se ha podido abrir el VCF mediante compartir. Utiliza el botón principal.');}
+  if(!file||!navigator.share||!navigator.canShare){status('shareUnavailable');return;}
+  try{if(!navigator.canShare({files:[file]})){status('shareUnsupported');return;}await navigator.share({files:[file]});status('shareSuccess');}catch(e){if(e.name!=='AbortError')status('shareError');}
 });
 if(/Android/i.test(navigator.userAgent)){
   $('intent').hidden=false;
@@ -83,11 +345,11 @@ if(/Android/i.test(navigator.userAgent)){
     // No se fuerzan componentes privados ni se lanza una descarga automática de respaldo.
     const fallback=new URL(location.href);fallback.hash='apertura-no-disponible';
     const uri='intent://'+vcfURL.host+vcfURL.pathname+'#Intent;scheme='+vcfURL.protocol.slice(0,-1)+';action=android.intent.action.VIEW;type=text/x-vcard;S.browser_fallback_url='+encodeURIComponent(fallback.href)+';end';
-    status('Si Contactos no se abre, tu navegador no admite esta vía. Usa el botón principal.');
+    status('intentStatus');
     location.href=uri;
   });
 }
-function fallbackMessage(){if(location.hash==='#apertura-no-disponible'){ $('experimental').open=true;status('No hay una aplicación compatible con la apertura directa desde este navegador. Utiliza «Guardar contacto con foto».');}}
+function fallbackMessage(){if(location.hash==='#apertura-no-disponible'){ $('experimental').open=true;status('fallback');}}
 window.addEventListener('hashchange',fallbackMessage);fallbackMessage();load();
 </script>
 </body>
