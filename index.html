@@ -20,8 +20,8 @@
 <h1 id="name">Contacto</h1>
 <p id="org" hidden></p><p id="role" class="muted" hidden></p>
 <div class="actions">
-<a class="btn primary" id="save" href="contacto.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M2 21v-2a8 8 0 0 1 15-4M19 11v8m-4-4h8"/></svg><span data-i18n="save">Guardar contacto con foto</span></a>
-<p class="note" data-i18n="downloadNote">Si tu móvil descarga el VCF, pulsa «Abrir» en la notificación de descarga y confirma la importación.</p>
+<a class="btn primary" id="save" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M2 21v-2a8 8 0 0 1 15-4M19 11v8m-4-4h8"/></svg><span data-i18n="save">Guardar contacto con foto</span></a>
+<p class="note" id="downloadNote" data-i18n="downloadNote">Si tu móvil descarga el VCF, pulsa «Abrir» en la notificación de descarga y confirma la importación.</p>
 <div class="details" id="links" hidden></div>
 </div>
 <details id="experimental">
@@ -31,16 +31,25 @@
 <button class="btn" id="intent" data-i18n="intent" type="button" style="width:100%" hidden>Intentar abrir Contactos en Android</button>
 </details>
 <p id="status" class="status" role="status" aria-live="polite" hidden></p>
-<noscript><p class="note">Puedes guardar el contacto con el botón principal sin JavaScript.</p></noscript>
+<noscript><p class="note">Activa JavaScript para cargar el contacto correspondiente. / Enable JavaScript to load the selected contact.</p></noscript>
 </main>
 <div class="foot" data-i18n="foot">Contacto · vCard</div>
 </article>
 <script>
 'use strict';
-const vcfURL = new URL('contacto.vcf', location.href);
+// Añade aquí nuevos contactos: identificador de URL -> nombre exacto del VCF.
+const contacts = Object.freeze({
+  'cala-dor': 'contacto.vcf',
+  'cala-nova': 'contacto_Nova.vcf'
+});
+const requestedId = new URLSearchParams(location.search).get('id');
+const contactId = requestedId === null ? 'cala-dor' : requestedId.toLowerCase();
+const vcfFilename = Object.hasOwn(contacts, contactId) ? contacts[contactId] : null;
+const vcfURL = vcfFilename ? new URL(vcfFilename, location.href) : null;
 const $ = id => document.getElementById(id);
 const translations = {
   "es": {
+    "unknownContact": "No se reconoce este contacto. Comprueba el código QR.",
     "title": "Tarjeta de contacto",
     "language": "Idioma",
     "photo": "Foto del contacto",
@@ -52,7 +61,7 @@ const translations = {
     "experimentalNote": "Depende de las aplicaciones y del navegador. Si no funciona, utiliza el botón principal.",
     "share": "Abrir mediante el menú de compartir",
     "intent": "Intentar abrir Contactos en Android",
-    "noscript": "Puedes guardar el contacto con el botón principal sin JavaScript.",
+    "noscript": "Activa JavaScript para cargar el contacto correspondiente. / Enable JavaScript to load the selected contact.",
     "foot": "Contacto · vCard",
     "call": "Llamar: ",
     "email": "Email: ",
@@ -66,6 +75,7 @@ const translations = {
     "fallback": "No hay una aplicación compatible con la apertura directa desde este navegador. Utiliza el botón principal."
   },
   "en": {
+    "unknownContact": "Unknown contact. Please check the QR code.",
     "title": "Contact card",
     "language": "Language",
     "photo": "Contact photo",
@@ -91,6 +101,7 @@ const translations = {
     "fallback": "No compatible app is available for direct opening from this browser. Use the main button."
   },
   "no": {
+    "unknownContact": "Ukjent kontakt. Kontroller QR-koden.",
     "title": "Kontaktkort",
     "language": "Språk",
     "photo": "Kontaktbilde",
@@ -116,6 +127,7 @@ const translations = {
     "fallback": "Ingen kompatibel app kan åpne filen direkte fra denne nettleseren. Bruk hovedknappen."
   },
   "sv": {
+    "unknownContact": "Okänd kontakt. Kontrollera QR-koden.",
     "title": "Kontaktkort",
     "language": "Språk",
     "photo": "Kontaktbild",
@@ -141,6 +153,7 @@ const translations = {
     "fallback": "Ingen kompatibel app kan öppna filen direkt från den här webbläsaren. Använd huvudknappen."
   },
   "fi": {
+    "unknownContact": "Tuntematon yhteystieto. Tarkista QR-koodi.",
     "title": "Yhteystietokortti",
     "language": "Kieli",
     "photo": "Yhteystiedon kuva",
@@ -166,6 +179,7 @@ const translations = {
     "fallback": "Yhteensopivaa sovellusta tiedoston avaamiseen suoraan selaimesta ei ole. Käytä pääpainiketta."
   },
   "da": {
+    "unknownContact": "Ukendt kontakt. Kontrollér QR-koden.",
     "title": "Kontaktkort",
     "language": "Sprog",
     "photo": "Kontaktbillede",
@@ -191,6 +205,7 @@ const translations = {
     "fallback": "Ingen kompatibel app kan åbne filen direkte fra denne browser. Brug hovedknappen."
   },
   "it": {
+    "unknownContact": "Contatto sconosciuto. Controlla il codice QR.",
     "title": "Scheda contatto",
     "language": "Lingua",
     "photo": "Foto del contatto",
@@ -216,6 +231,7 @@ const translations = {
     "fallback": "Nessuna app compatibile può aprire il file direttamente da questo browser. Usa il pulsante principale."
   },
   "fr": {
+    "unknownContact": "Contact inconnu. Vérifiez le code QR.",
     "title": "Fiche de contact",
     "language": "Langue",
     "photo": "Photo du contact",
@@ -241,6 +257,7 @@ const translations = {
     "fallback": "Aucune application compatible ne permet l’ouverture directe depuis ce navigateur. Utilisez le bouton principal."
   },
   "de": {
+    "unknownContact": "Unbekannter Kontakt. Prüfen Sie den QR-Code.",
     "title": "Kontaktkarte",
     "language": "Sprache",
     "photo": "Kontaktfoto",
@@ -331,14 +348,14 @@ function displayLinks(fields){
 }
 async function load(){try{
   const res=await fetch(vcfURL,{cache:'no-cache'});if(!res.ok)throw Error('HTTP '+res.status);const bytes=await res.arrayBuffer();const raw=new TextDecoder('utf-8').decode(bytes);if(!/^\s*BEGIN:VCARD\b/i.test(raw)||!/^END:VCARD\s*$/im.test(raw))throw Error('No es una vCard válida');
-  file=new File([bytes],'contacto.vcf',{type:'text/vcard'});display(parseVCard(raw));
+  file=new File([bytes],vcfFilename,{type:'text/vcard'});display(parseVCard(raw));
   $('share').disabled=false;
 }catch(e){status('loadError');}}
 $('share').addEventListener('click',async()=>{
   if(!file||!navigator.share||!navigator.canShare){status('shareUnavailable');return;}
   try{if(!navigator.canShare({files:[file]})){status('shareUnsupported');return;}await navigator.share({files:[file]});status('shareSuccess');}catch(e){if(e.name!=='AbortError')status('shareError');}
 });
-if(/Android/i.test(navigator.userAgent)){
+if(vcfURL && /Android/i.test(navigator.userAgent)){
   $('intent').hidden=false;
   $('intent').addEventListener('click',()=>{
     // Android VIEW con MIME vCard: solo funciona si hay un receptor BROWSABLE para la URL HTTPS.
@@ -350,7 +367,17 @@ if(/Android/i.test(navigator.userAgent)){
   });
 }
 function fallbackMessage(){if(location.hash==='#apertura-no-disponible'){ $('experimental').open=true;status('fallback');}}
-window.addEventListener('hashchange',fallbackMessage);fallbackMessage();load();
+if(vcfURL){
+  $('save').href=vcfURL.href;
+  $('save').hidden=false;
+  window.addEventListener('hashchange',fallbackMessage);
+  fallbackMessage();
+  load();
+}else{
+  $('downloadNote').hidden=true;
+  $('experimental').hidden=true;
+  status('unknownContact');
+}
 </script>
 </body>
 </html>
